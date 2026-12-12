@@ -1,0 +1,149 @@
+@layer tokens, base, layout, components;
+
+@layer tokens {
+  /* Grayscale palette and vertical rhythm */
+  :root {
+    color-scheme: only dark;
+    --paper: #1c1c1c;
+    --ink: #ededed;
+    --muted: #adadad;
+    --section-gap: clamp(1.5rem, 5svh, 2.75rem);
+  }
+}
+
+@layer base {
+  /* One typeface and one text size */
+  @font-face {
+    font-family: "JetBrains Mono";
+    src: url("assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+    font-weight: 100 800;
+    font-display: swap;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--muted);
+    font:
+      400 0.875rem/1.65 "JetBrains Mono",
+      monospace;
+  }
+  h1,
+  h2,
+  p,
+  ul {
+    margin: 0;
+  }
+  h1,
+  h2 {
+    font-size: inherit;
+  }
+  h1 {
+    color: var(--ink);
+    font-weight: 650;
+  }
+  h2 {
+    font-weight: inherit;
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+  ::selection {
+    color: var(--paper);
+    background: var(--ink);
+  }
+}
+
+@layer layout {
+  /* A single reading column, centered in the available space */
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+  }
+  main {
+    width: min(100%, 54ch);
+    display: grid;
+    gap: var(--section-gap);
+  }
+  header p {
+    margin-top: 0.75rem;
+  }
+  h2 + ul {
+    margin-top: 0.375rem;
+  }
+  section li {
+    padding-block: 0.1rem;
+  }
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2ch;
+  }
+
+  /* Keep the full column in view on compact phones and in landscape */
+  @media (max-height: 28rem), (max-width: 23rem) and (max-height: 39rem) {
+    :root {
+      --section-gap: 0.875rem;
+    }
+    body {
+      padding: 0.75rem 1rem;
+      line-height: 1.4;
+    }
+    main {
+      width: min(100%, 70ch);
+    }
+    header p {
+      margin-top: 0.25rem;
+    }
+    section li {
+      padding-block: 0;
+    }
+  }
+}
+
+@layer components {
+  /* Link feedback stays within the text */
+  a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  section li span {
+    margin-inline-start: 0.4ch;
+  }
+  a:hover {
+    background-image: repeating-linear-gradient(
+      115deg,
+      transparent 0 2px,
+      #fff3 2px 3px
+    );
+  }
+  a:focus {
+    color: var(--paper);
+    background: var(--ink);
+  }
+  a:focus-visible {
+    outline: 1px solid transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    a:focus {
+      animation: flicker 50ms 2;
+    }
+    @keyframes flicker {
+      0%,
+      49% {
+        opacity: 0;
+      }
+      50%,
+      100% {
+        opacity: 1;
+      }
+    }
+  }
+}

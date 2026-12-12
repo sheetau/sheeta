@@ -1,0 +1,15 @@
+plan.txt
+./concept
+.history/
+.vscode/
+node_modules/
+.next/
+.next-dev/
+out/
+concepts/
+output/
+.playwright-cli/
+.env*
+!.env.example
+*.log
+AGENTS.md
